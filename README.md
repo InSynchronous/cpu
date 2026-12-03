@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/screenshots/front-page.png" alt="" width="100%">
+</p>
+
 # Supercomputer
 
 An 8-bit CPU written in Verilog for the Digilent Cmod A7 (Artix-7 XC7A35T).
@@ -49,17 +53,6 @@ Instruction word: `[15:12] opcode`, `[11:8] register`, `[7:0] immediate`.
 The default program in `rom.v` moves `1` into `R0`, stores it to `0xFF` (turning
 on `led[0]`), and then jumps back to itself.
 
-## Repository layout
-
-```
-supercomputer.srcs/sources_1/new/   RTL sources
-supercomputer.srcs/sim_1/new/       testbench
-supercomputer.srcs/constrs_1/       Cmod A7 pin constraints
-tb_cpu_behav.wcfg                   Vivado waveform configuration
-scripts/create_project.tcl          regenerates the Vivado project
-docs/WORKLOG.md                     development timeline and screenshots
-```
-
 ## Build
 
 Requires Vivado 2025.2 or newer and a Cmod A7-35T.
@@ -94,15 +87,14 @@ Behavioral Simulation. The program executed by the testbench is defined in
 | `led[1]` | C16 |
 
 The design was synthesized, implemented, and converted to a bitstream for
-`xc7a35tcpg236-1` on 2026-01-11. See [docs/WORKLOG.md](docs/WORKLOG.md) for the
-full development timeline and screenshots from the build session.
+`xc7a35tcpg236-1` on 2026-01-11.
 
 ## Screenshots
 
-| ISA design | Simulation |
-|------------|------------|
-| ![ISA table](docs/screenshots/2026-01-11-130808-isa-table.png) | ![Simulation waveform](docs/screenshots/2026-01-11-190906-sim-led.png) |
+| ISA design | Simulation: program counter |
+|------------|-----------------------------|
+| ![ISA table](docs/screenshots/2026-01-11-130808-isa-table.png) | ![PC waveform](docs/screenshots/2026-01-11-190538-sim-pc.png) |
 
-| Board | First bitstream attempt |
-|-------|-------------------------|
-| ![Cmod A7](docs/screenshots/2026-01-11-190823-cmod-a7.png) | ![Bitstream failure](docs/screenshots/2026-01-11-191104-bitstream-failed.png) |
+| FPGA device view from early bring-up | Simulation: LED output |
+|--------------------------------------|------------------------|
+| ![FPGA device view](docs/screenshots/2026-01-11-112028-fpga-device-view.png) | ![LED waveform](docs/screenshots/2026-01-11-190906-sim-led.png) |
